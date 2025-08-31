@@ -1,0 +1,259 @@
+/* ===== Общие стили ===== */
+body {
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Доп. контейнер (если нужен отступ внутри стандартного Bootstrap-контейнера) */
+.container-custom {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+/* Заголовки */
+h1 {
+  font-weight: 600;
+  font-size: 70px;
+  text-align: center;
+}
+
+/* ===== Навигация ===== */
+.navbar-nav .nav-link {
+  color: #000;
+  transition: color 0.3s;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: #E51937 !important;
+}
+
+/* ===== Колонки с акцентным фоном ===== */
+.col-highlight {
+  background-color: #E51937;
+  color: #fff;
+}
+
+/* ===== блок__2: Статистика ===== */
+.stats-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+  padding: 40px 20px;
+  flex-wrap: wrap;
+  /* Чтобы на узких экранах блоки переносились */
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.stat-item img {
+  width: 40px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.stat-texts {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.stat-number {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.stat-sub {
+  font-size: 14px;
+  color: #292929;
+}
+
+.order-btn {
+  background-color: #E51937;
+  color: #fff;
+  border: none;
+  margin-top: 20px;
+
+  /* свободный текст внутри */
+  padding: 10px 24px;
+  border-radius: 6px;
+
+  /* плавность эффектов */
+  /* transition: background-color 0.3s, transform 0.2s; */
+}
+
+.order-btn:hover {
+  background-color: #fdfdfd;
+  /* белый фон */
+  color: #E51937;
+  /* красный текст */
+  border: 1px solid #E51937;
+  /* рамка */
+}
+
+
+.img__0 {
+  text-align: center;
+  margin-top: 50px;
+  margin-bottom: 70px;
+}
+
+.fall-and-back {
+  display: inline-block;
+  animation: downUp 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes downUp {
+  from { transform: translateY(0); }
+  to   { transform: translateY(20px); } /* смещение вниз */
+}
+
+
+
+/* ===== блок__3: Модель ===== */
+.model-title {
+  font-weight: 600;
+  font-size: 70px;
+  color: #E51937;
+}
+
+.info-box {
+  background-color: #E51937;
+  color: #fff;
+  padding: 40px 20px;
+  border-radius: 8px;
+}
+
+.info-box h4 {
+  font-weight: 600;
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.info-box p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.features {
+  margin: 30px 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.img__1 {
+  margin: 10px 0;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* ===== блок__4: Безопасность ===== */
+.safety-box {
+  background-color: #E51937;
+  color: #fff;
+  padding: 40px 20px;
+  border-radius: 8px;
+  height: 100%;
+}
+
+.safety-box h4 {
+  font-weight: 600;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.safety-box p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.safety-box h5 {
+  margin-top: 20px;
+  font-weight: 600;
+}
+
+.rating-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 20px;
+  font-size: 16px;
+}
+
+.rating-list li {
+  margin-bottom: 5px;
+}
+
+.rating-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 20px;
+}
+
+.rating-list li {
+  display: flex;
+  justify-content: space-between;
+  /* текст слева, звёзды справа */
+  align-items: center;
+  font-size: 16px;
+}
+
+.stars {
+  margin: 20px 0;
+}
+
+.stars h3 {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.stars span {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* ===== Медиазапросы для адаптива ===== */
+@media (max-width: 1024px) {
+  .model-title {
+    font-size: 40px;
+    text-align: center;
+  }
+
+  .info-box,
+  .safety-box {
+    margin-top: 20px;
+    padding: 20px;
+  }
+
+  /* порядок блоков при адаптиве */
+  .safety-box {
+    order: 2;
+  }
+
+  .safety-img {
+    order: 1;
+  }
+}
+
+/* --- Адаптив для блока статистики --- */
+@media (max-width: 900px) {
+  .stats-section {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 500px) {
+  .stats-section {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
